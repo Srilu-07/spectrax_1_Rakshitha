@@ -3,6 +3,7 @@ import { Play, Sparkles, History, Trophy, User, Camera, Activity, BarChart3, Git
 import { getSavedUserWeight, saveUserWeight } from "../utils/calorieEstimator";
 import "../styles/WelcomeScreen.css";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { useTheme } from "../context/ThemeContext";
 import { debounce } from "../utils/debounce";
 import { useTheme } from "../context/ThemeContext";
 
@@ -126,7 +127,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   return (
     <div
       className="welcome-container"
-      data-theme={theme === "light" ? "light" : "dark"}
+      data-theme={theme}
+  data-theme-style={theme}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
